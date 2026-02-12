@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de San Valentín</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe6e6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        h1 {
+            color: #d63384;
+        }
+        .subtitle {
+            font-style: italic;
+            color: #888;
+            margin: 10px 0;
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        #yes {
+            background-color: #ff69b4;
+            color: white;
+        }
+        #no {
+            background-color: #ccc;
+            color: black;
+        }
+        .invitation {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #fff;
+            border: 2px solid #d63384;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .invitation p {
+            margin: 10px 0;
+            color: #d63384;
+        }
+        .next-button {
+            margin-top: 20px;
+            background-color: #ff69b4;
+            color: white;
+        }
+        .note {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f4e4bc; /* Fondo beige para pergamino */
+            border: 2px solid #8b4513;
+            border-radius: 10px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+            font-family: 'Times New Roman', serif; /* Fuente antigua para pergamino */
+            color: #333;
+            max-width: 400px;
+            position: relative;
+        }
+        .note::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid #f4e4bc; /* Punta del pergamino */
+        }
+        .note::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 20px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid #f4e4bc; /* Enrollado inferior */
+        }
+        .final-screen {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #fff;
+            border: 2px solid #d63384;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .final-screen p {
+            margin: 10px 0;
+            color: #d63384;
+        }
+    </style>
+</head>
+<body>
+    <h1>¿Quieres ser mi san valentin?</h1>
+    <p class="subtitle">(se que no me podrás decir que no😉)</p>
+    <div class="buttons">
+        <button id="yes">Sí</button>
+        <button id="no">No</button>
+    </div>
+    <div class="invitation" id="invitation">
+        <p>Nuestro Primer San Valentín</p>
+        <p>14 de febrero 2026</p>
+        <p>Te amo</p>
+        <button class="next-button" id="next">siguiente</button>
+    </div>
+    <div class="note" id="note">
+        <p>Te amo cada día un poquito más, siempre te lo digo pero eres el amor de mi vida. Me siento la mujer más afortunada de tenerte como compañera para mi vida, vida que espero seguir viviendo contigo por muchos añitos más. Te amo preciosa.</p>
+        <button class="next-button" id="din">din</button>
+    </div>
+    <div class="final-screen" id="final">
+        <p>¿Viste amor? Soy maravillosa jajajaja</p>
+    </div>
+
+    <script>
+        let yesSize = 1; // Escala inicial del botón Sí
+        const yesButton = document.getElementById('yes');
+        const noButton = document.getElementById('no');
+        const invitation = document.getElementById('invitation');
+        const nextButton = document.getElementById('next');
+        const note = document.getElementById('note');
+        const dinButton = document.getElementById('din');
+        const finalScreen = document.getElementById('final');
+
+        noButton.addEventListener('click', () => {
+            yesSize += 0.5; // Hace el botón Sí más grande cada vez
+            yesButton.style.transform = `scale(${yesSize})`;
+            yesButton.style.fontSize = `${16 * yesSize}px`; // Aumenta el texto también
+            // Mueve el botón No para que sea más difícil de presionar
+            noButton.style.position = 'relative';
+            noButton.style.left = `${Math.random() * 100 - 50}px`; // Movimiento aleatorio
+            noButton.style.top = `${Math.random() * 100 - 50}px`;
+        });
+
+        yesButton.addEventListener('click', () => {
+            invitation.style.display = 'block'; // Muestra la invitación
+            yesButton.style.display = 'none'; // Oculta los botones
+            noButton.style.display = 'none';
+        });
+
+        nextButton.addEventListener('click', () => {
+            invitation.style.display = 'none'; // Oculta la invitación inicial
+            note.style.display = 'block'; // Muestra la nota
+        });
+
+        dinButton.addEventListener('click', () => {
+            note.style.display = 'none'; // Oculta la nota
+            finalScreen.style.display = 'block'; // Muestra la pantalla final
+        });
+    </script>
+</body>
+</html>
